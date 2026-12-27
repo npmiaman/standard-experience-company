@@ -1,62 +1,64 @@
 import * as React from "react"
-import { BRAND, ROBOT } from "@/content"
-import { ACTIVITIES } from "./activities"
-import type { ActivityId } from "./activities"
+import { ROBOT } from "@/content"
+import { whenQuiet } from "@/motion"
+import { ACTIVITIES, type ActivityId } from "./activities"
 import { createStage } from "./stage"
 
 type Stage = ReturnType<typeof createStage>
 
-/** Runs the 3D scene inside `host`. An error is handed to React so the page's error boundary can hide the robot when WebGL is unavailable. */
-function useStage(host: React.RefObject<HTMLElement>, options: () => Parameters<typeof createStage>[1]) {
+/** Naman on his own, in a tall narrow frame, with a button for his next move and one to stop him. An error is handed to React so the page's error boundary can leave him out when WebGL is unavailable. */
+export default function RobotStage({ paper }: { paper?: string }) {
+  const host = React.useRef<HTMLDivElement>(null)
   const stage = React.useRef<Stage>()
+  const act = React.useRef<ActivityId>()
   const [error, setError] = React.useState<unknown>()
+  const [drawn, setDrawn] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [said, setSaid] = React.useState("") // only what was asked for is announced, never his own changes
   if (error) throw error
   React.useEffect(() => {
-    try {
-      stage.current = createStage(host.current!, options())
-    } catch (e) {
-      setError(e)
+    const watch = host.current!.closest(".uncover") ?? undefined
+    const must = () => (watch ?? host.current!).getBoundingClientRect().top < window.innerHeight * 0.4
+    // building him takes a moment, so it waits for a pause in the scrolling
+    const cancel = whenQuiet(() => {
+      try {
+        stage.current = createStage(host.current!, {
+          solo: true, paper, watch, must,
+          onActivity: (id) => { act.current = id },
+          onReady: () => setDrawn(true),
+        })
+      } catch (e) {
+        setError(e)
+      }
+    }, must)
+    return () => {
+      cancel()
+      stage.current?.dispose()
+      stage.current = undefined
     }
-    return () => stage.current?.dispose()
-    // The options only hold refs and state setters, which never change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  return stage
-}
-
-/** The robot on its own. Pressing it moves on to its next activity. */
-function Solo() {
-  const host = React.useRef<HTMLButtonElement>(null)
-  const stage = useStage(host, () => ({ solo: true }))
-  return <button type="button" ref={host} className="humanoid" aria-label={`${ROBOT}, the 3D humanoid robot. Press to see another activity`} onClick={() => stage.current?.next()} />
-}
-
-/** The robot with guests, and a button for each activity. It works through them all until one is chosen. */
-function WithGuests() {
-  const host = React.useRef<HTMLDivElement>(null)
-  const print = React.useRef<HTMLCanvasElement>(null)
-  const [current, setCurrent] = React.useState<ActivityId>(ACTIVITIES[0].id)
-  const [printed, setPrinted] = React.useState(false)
-  const stage = useStage(host, () => ({ print: print.current, onActivity: setCurrent, onPrint: setPrinted }))
+  }, [paper])
+  const next = () => {
+    if (!drawn) return
+    stage.current!.pause(false)
+    setPaused(false)
+    stage.current!.next()
+    const now = ACTIVITIES.find((a) => a.id === act.current)
+    if (now) setSaid(`${now.label}. ${now.line}`)
+  }
+  const pause = () => {
+    stage.current!.pause(!paused)
+    setPaused(!paused)
+  }
   return (
     <>
-      <div className="moves-stage">
-        <div className="humanoid" ref={host} role="img" aria-label={`3D scene of ${ROBOT}, the humanoid robot: ${ACTIVITIES.find(a => a.id === current)!.line}`} />
-        <div className="snap" data-on={printed || undefined} aria-hidden="true">
-          <canvas ref={print} width={480} height={360} />
-          <span>{BRAND}</span>
+      <div ref={host} className="humanoid" data-drawn={drawn || undefined} role="img" aria-label={`${ROBOT}, the humanoid robot, in 3D. Concept visual`} onClick={next} />
+      {drawn && (
+        <div className="humanoid-ask">
+          <button type="button" className="dab" onClick={next}>Next<br />move</button>
+          <button type="button" className="btn humanoid-pause" onClick={pause}>{paused ? "Play" : "Pause"}</button>
         </div>
-      </div>
-      <p className="moves-line">{ACTIVITIES.find(a => a.id === current)!.line}</p>
-      <div className="moves-pick" role="group" aria-label={`Choose what ${ROBOT} does`}>
-        {ACTIVITIES.map(a => (
-          <button key={a.id} type="button" aria-pressed={a.id === current} onClick={() => stage.current?.play(a.id)}>{a.label}</button>
-        ))}
-      </div>
+      )}
+      <p className="sr-only" role="status">{said}</p>
     </>
   )
-}
-
-export default function RobotStage({ solo }: { solo?: boolean }) {
-  return solo ? <Solo /> : <WithGuests />
 }

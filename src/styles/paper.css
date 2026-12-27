@@ -1,0 +1,45 @@
+/* ---------- paper ---------- */
+.sheet{position:relative;z-index:1;color:var(--txt);background:var(--p)}
+.roll{position:absolute;z-index:4;inset:auto 0 100%;height:var(--roll);pointer-events:none}
+.roll-tube{position:absolute;inset:0;overflow:hidden;transform-origin:50% 100%;background:linear-gradient(180deg,
+  color-mix(in oklab,var(--p) 86%,#000) 0,var(--p) 10%,color-mix(in oklab,var(--p) 80%,#fff) 30%,color-mix(in oklab,var(--p) 88%,#fff) 42%,
+  var(--p) 58%,color-mix(in oklab,var(--p) 80%,#000) 84%,color-mix(in oklab,var(--p) 66%,#000) 100%)}
+/* words printed on the paper, foreshortened round the cylinder, with the cylinder's light laid back over them */
+.roll-band{position:absolute;left:0;right:0;overflow:hidden}
+.roll-ink{position:absolute;left:var(--m);right:0;height:calc(var(--roll)*4)}
+.roll-tube>b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,0,10,.5),transparent 20%,rgba(255,255,255,.14) 36%,transparent 58%,rgba(30,0,10,.4) 84%,rgba(30,0,10,.7))}
+/* paper wound edge, seen turning */
+.roll-tube>i{position:absolute;left:0;right:0;top:0;height:500%;background:repeating-linear-gradient(180deg,transparent 0 calc(var(--roll)*1.18),color-mix(in srgb,var(--p) 55%,#000) calc(var(--roll)*1.18) calc(var(--roll)*1.2),color-mix(in srgb,var(--p) 60%,#fff) calc(var(--roll)*1.2) calc(var(--roll)*1.25));opacity:.5}
+.roll-shade{position:absolute;inset:100% 0 auto;height:11svh;background:linear-gradient(180deg,rgba(30,0,10,.42),rgba(30,0,10,.13) 38%,transparent)}
+
+.uncover{clip-path:inset(0);height:calc(100vh*(1 + var(--hold)));background:var(--p)}
+/* pulled across: it lies over the last stretch of the sheet before it, and its picture is let out sideways by Sheet.tsx */
+.sheet.is-across{background:none;margin-top:calc(-100vh*(1 + var(--across)))}
+.is-across>.roll{display:none}
+.is-across>.uncover{background:none}
+.roll-across{position:fixed;inset:0 auto 0 0;width:var(--roll);transform:translateX(-200%);pointer-events:none}
+.roll-across>i{position:absolute;inset:0;transform-origin:100% 50%;background:linear-gradient(90deg,color-mix(in oklab,var(--p) 66%,#000),var(--p) 16%,color-mix(in oklab,var(--p) 72%,#fff) 34%,color-mix(in oklab,var(--p) 88%,#fff) 46%,var(--p) 62%,color-mix(in oklab,var(--p) 58%,#000));box-shadow:-26px 0 44px rgba(30,0,10,.5)}
+/* contain: nothing parked outside the window may widen a phone's layout viewport. clip: focusing something past the edge may not scroll the picture */
+.still{position:fixed;inset:0;overflow:hidden;overflow:clip;contain:paint;background:var(--p)}
+/* light pooled on the paper, and the floor where it sweeps forward */
+/* .lit gives any other positioned block the same studio light */
+.still::before,.lit::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 42%,rgba(255,255,255,.17),transparent 70%),linear-gradient(0deg,rgba(40,0,20,.2),transparent 26%)}
+.cut{display:block;height:auto;max-width:none}
+.at-top{position:absolute;left:var(--m);top:var(--top)}
+
+/* a long jump between sections, made behind one sheet of paper */
+.wipe{position:fixed;inset:0;z-index:60;overflow:clip}
+.wipe-paper{position:absolute;inset:0;background:var(--p);clip-path:inset(100% 0 0 0)}
+.wipe .roll{inset:0 0 auto;transform:translateY(100vh);box-shadow:0 0 34px rgba(30,0,10,.4)}
+
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+
+/* Very short windows cannot hold a whole poster, so sheets become ordinary sections. Reduced motion gets the same, with no pinning. */
+/* the next roll then lies over the foot of each sheet, so labels stand clear of it */
+@media (max-height:539px),(prefers-reduced-motion:reduce){.still>.concept{bottom:calc(var(--roll) + 14px)}}
+@media (max-height:539px),(prefers-reduced-motion:reduce){.sheet.is-across{background:var(--p);margin-top:0}.is-across>.roll{display:block}.roll-across{display:none}}
+@media (max-height:539px){.uncover{height:auto}.still{position:relative;min-height:540px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .uncover{height:auto}.still{position:relative;height:100vh;min-height:540px}
+}

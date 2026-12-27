@@ -1,0 +1,95 @@
+/* The header never sits on top of words. data-state:
+   top    over the hero: three loose chips
+   away   scrolling down: rolled up out of sight
+   strip  scrolling back up, or tabbing to it: a full-width strip of white paper, so contrast never depends on the sheet below
+   open   the menu is open: chips again, above the menu
+   leaving  an item was picked: the same chips go up while the papers come off */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:72px;padding:12px var(--m);pointer-events:none;transition:transform var(--mid) var(--cut)}
+.nav[data-state=strip],.nav[data-state=away]{background:#fff;box-shadow:0 6px 18px rgba(74,10,28,.16);--txt:var(--oxblood);pointer-events:auto}
+.nav:is([data-state=away],[data-state=leaving]){transform:translateY(-110%)}
+.nav-in{display:flex;align-items:stretch;height:48px}
+.nav-in>*{pointer-events:auto;display:flex;align-items:center;min-height:0;height:48px;font-size:16px;font-weight:700}
+/* two-tone ring: one of the two always shows, whatever paper is behind */
+.nav{--ring-in:var(--oxblood);--ring-out:#fff}
+.nav:is([data-state=strip],[data-state=away]),.nav[data-on=marigold] .nav-cta{--ring-in:#fff;--ring-out:var(--oxblood)}
+.nav-in>:focus-visible{position:relative;z-index:1;outline:3px solid var(--ring-out);outline-offset:3px;box-shadow:0 0 0 3px var(--ring-in)}
+.brand{background:#fff;color:var(--oxblood);padding:0 16px;font-family:var(--poster);font-weight:800;font-stretch:92%;white-space:nowrap}
+.nav .nav-cta{margin-left:auto;background:var(--marigold);color:var(--oxblood);padding:0 20px}
+.nav .nav-cta:hover{background:var(--oxblood);color:#fff}
+/* over the menu the button always differs from the paper hanging behind it */
+.nav[data-state=open] .nav-cta{transition:background var(--mid) var(--cut),color var(--mid) var(--cut)}
+.nav[data-on=marigold] .nav-cta{background:var(--oxblood);color:#fff}
+.nav[data-state=open] .nav-cta:hover{background:var(--cobalt);color:#fff}
+.nav[data-state=open][data-on=cobalt] .nav-cta:hover{background:var(--oxblood)}
+.kn-toggle{gap:10px;padding:0 16px;background:#fff;color:var(--oxblood)}
+.nav:is([data-state=strip],[data-state=away]) .brand{margin-left:-16px}
+.nav:is([data-state=strip],[data-state=away]) .nav-cta{background:var(--rani);color:#fff}
+.nav:is([data-state=strip],[data-state=away]) .nav-cta:hover{background:var(--cobalt)}
+.nav:is([data-state=strip],[data-state=away]) .kn-toggle{background:var(--oxblood);color:#fff}
+.kn-swap{display:block;height:1.5em;line-height:1.5;overflow:hidden;text-align:right}
+.kn-swap>span{display:block}
+.kn-plus{width:16px;height:16px;flex:none}
+
+/* kinetic menu: three papers pulled across, each off its own standing roll. The list is printed on the third.
+   Beside it is a small stage; the chosen item's strip is cut from the paper hanging there. */
+.kn{display:none;position:fixed;inset:0;z-index:45;overflow:hidden}
+.kn-overlay{position:absolute;inset:0;background:rgba(74,10,28,.55)}
+.kn-panel,.kn-layer{position:absolute;inset:0}
+.kn-layer{background:var(--p)}
+.kn-wound{position:absolute;inset:0 100% 0 auto;width:var(--roll);transform-origin:100% 50%;background:linear-gradient(90deg,
+  color-mix(in oklab,var(--p) 70%,#000),var(--p) 22%,color-mix(in oklab,var(--p) 78%,#fff) 38%,var(--p) 60%,color-mix(in oklab,var(--p) 64%,#000));box-shadow:-34px 0 34px rgba(74,10,28,.28)}
+.kn-top{display:grid;grid-template-columns:57% minmax(0,1fr);overflow:visible}
+.kn-nav{min-width:0;padding:96px 0 5vh}
+.kn-list{height:100%;display:flex;flex-direction:column}
+.kn-list li{flex:1 0 auto;display:grid;min-height:60px}
+.kn-link{position:relative;display:flex;align-items:center;padding-left:var(--m);color:var(--oxblood)}
+.kn-word{display:block;flex:none;font-family:var(--poster);font-weight:900;font-kerning:none;text-transform:uppercase;line-height:.675;white-space:nowrap}
+.kn-strip{position:absolute;inset:0 -1px -1px 0;display:flex;align-items:center;padding-left:var(--m);background:var(--p);color:var(--ink);clip-path:inset(0 0 0 100%);transition:clip-path var(--mid) var(--cut)}
+/* where you are: a tab of the item's own paper, always there, which pulls out into its strip */
+.kn-link[aria-current] .kn-strip{clip-path:inset(0 calc(100% - clamp(8px,1.25vw,20px)) 0 0)}
+.kn-link.is-on .kn-strip{clip-path:inset(0)}
+.kn-link:focus-visible{outline:none}
+.kn-link:focus-visible .kn-strip::after{content:"";position:absolute;inset:4px;border:4px solid var(--txt)}
+.kn-stage{position:relative;isolation:isolate;overflow:hidden;min-height:0}
+.kn-sheet,.kn-paper,.kn-step{position:absolute;inset:0}
+.kn-sheet{z-index:0}
+.kn-sheet[data-first]{z-index:1} /* later ones are raised as they are laid */
+.kn-paper{background:var(--p);overflow:hidden}
+.kn-drop{inset:0 0 auto;height:var(--roll);margin-top:calc(var(--roll)*-1);visibility:hidden}
+.kn-stage .cut{position:absolute;bottom:0;width:auto}
+.kn-stage .kn-step:has(.kn-bot-welcome)::before{content:"";position:absolute;left:32%;right:32%;bottom:3.6%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,0,10,.5),transparent)}
+/* a pose and a scale for each */
+.kn-stage .kn-bot-wave{height:128%;bottom:-40%;left:4%}
+.kn-stage .kn-couple{height:62%;left:50%;translate:-46%}
+.kn-stage .kn-bot-welcome{height:80%;bottom:5%;left:50%;translate:-50%;scale:-1 1}
+.kn-stage .kn-bot-five{height:104%;bottom:-14%;left:50%;translate:-50%}
+.kn-stage .kn-party{width:108%;height:auto;right:0}
+.kn-stage .kn-bot-fold{height:86%;left:50%;translate:-50%}
+
+@media (max-width:819px),(orientation:portrait){
+  .kn-top{grid-template:62% minmax(0,1fr)/100%}
+  .kn-nav{padding:76px 0 0}
+  .kn-list li{min-height:0}
+  .kn-stage .kn-bot-wave{height:190%;bottom:-98%;left:50%;translate:-50%}
+  .kn-stage .kn-couple{height:94%;translate:-50%}
+  .kn-stage .kn-bot-welcome{height:94%;bottom:3%;translate:-40%}
+  .kn-stage .kn-bot-five{height:170%;bottom:-78%}
+  .kn-stage .kn-party{width:auto;height:94%}
+  .kn-stage .kn-bot-fold{height:180%;bottom:-88%}
+}
+/* a phone on its side: the list takes the window and scrolls */
+@media (max-height:540px) and (orientation:landscape){
+  .kn-top{display:block;overflow:hidden auto}.kn-stage{display:none}.kn-list li{min-height:76px}
+}
+
+@media (max-width:819px){
+  .nav{height:64px;padding-block:10px}.nav-in,.nav-in>*{height:44px}
+  .brand{font-size:13px;line-height:1.05;white-space:normal;width:13.5em;padding:0 10px}
+  .nav:is([data-state=strip],[data-state=away]) .brand{margin-left:-10px}
+  .nav .nav-cta{padding:0 14px;font-size:15px}.kn-toggle{padding:0 14px}
+}
+/* the word says more than a plus sign */
+@media (max-width:480px){
+  .kn-plus{display:none}.kn-swap{font-size:15px;text-align:center}.kn-toggle,.nav .nav-cta{padding:0 12px}
+}
+@media (max-width:359px){.brand{font-size:12px;padding:0 8px;width:12.5em}.nav:is([data-state=strip],[data-state=away]) .brand{margin-left:-8px}}

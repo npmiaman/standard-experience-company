@@ -1,0 +1,127 @@
+/* The enquiry: an order slip lying on cobalt paper, and Naman waiting behind its edge. The column shares match Contact.tsx. */
+.contact{--slip:24px;--foot:clamp(80px,14svh,150px);display:grid;grid-template-columns:35% 57%;justify-content:space-between;align-items:start}
+.contact-side{position:relative;align-self:stretch;display:grid;align-content:start;gap:clamp(28px,4.4svh,48px)}
+.contact .poster>span{position:relative;top:.067em} /* capitals level with the top of the form */
+.contact-intro{display:grid;gap:28px;justify-items:start;width:61%}
+/* he looks at the form, one arm behind it, and the next roll hides where he is cut. --w: his width */
+.contact-wait{--w:clamp(230px,23.5vw,430px);position:absolute;left:calc(122.86% - var(--w) + 4.6vw);bottom:calc(var(--foot)*-1);width:var(--w);height:min(100% + var(--foot) - var(--c)*3.3 - 34px,var(--w)*2.25);overflow:hidden;overflow:clip}
+.contact-wait .cut{width:100%;transform:scaleX(-1)}
+.contact-side>.concept{left:0;bottom:calc(var(--roll) + 12px - var(--foot));background:none;padding:0}
+.contact-intro p{font-size:var(--t-lead);font-weight:600;line-height:1.35;max-width:24em;text-wrap:pretty}
+
+/* the slip: white paper trimmed with pinking shears, with the cells printed on it */
+.contact-slip{position:absolute;z-index:-1;inset:0 0 -12px;filter:drop-shadow(0 2px 2px rgba(10,8,60,.3)) drop-shadow(0 16px 26px rgba(10,8,60,.32))}
+.contact-slip i{--z:12px;position:absolute;inset:0;background:#fff;
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x;
+  mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x}
+.contact-form{position:relative;isolation:isolate;padding:var(--slip);color:var(--txt);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.contact-wide{grid-column:1/-1}
+.contact-cell{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--blush);box-shadow:inset 0 -2px 0 var(--oxblood)}
+.contact-cell label{display:block;padding:14px 18px 0;font-size:16px;font-weight:700;line-height:1.3;cursor:text}
+.contact-cell label span{font-weight:500}
+.contact-cell :is(input,select,textarea){flex:none;width:100%;min-width:0;height:50px;padding:0 18px 6px;background:none;border:0;border-radius:0;appearance:none;-webkit-appearance:none;outline:none;font-size:20px;font-weight:500;color:var(--oxblood);scroll-margin:150px 0 120px}
+.contact-cell textarea{display:block;height:auto;min-height:104px;padding-block:8px 14px;line-height:1.4;resize:vertical}
+.contact-cell input::placeholder{color:#8a5563;opacity:1}
+.contact-cell[data-empty] :is(select,input[type=date]){color:#8a5563}
+.contact-cell select{cursor:pointer;padding-right:48px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234A0A1C' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 18px top 14px/18px no-repeat}
+.contact-cell option{color:var(--oxblood)}
+.contact-cell input::-webkit-date-and-time-value{text-align:left}
+.contact-cell input::-webkit-calendar-picker-indicator{cursor:pointer}
+.contact-cell input:-webkit-autofill{-webkit-text-fill-color:var(--oxblood);box-shadow:inset 0 0 0 60px var(--blush)}
+.contact-cell:focus-within{background:#fff;box-shadow:inset 0 0 0 3px var(--cobalt)}
+.contact-cell:focus-within input:-webkit-autofill{box-shadow:inset 0 0 0 60px #fff}
+@media (hover:hover){.contact-cell:hover:not(:focus-within){box-shadow:inset 0 -5px 0 var(--oxblood)}}
+
+/* an error is written under the answer, on a heavy rani line. Solid rani is kept for the send button */
+.contact-cell[data-err]:not(:focus-within),.contact-cell[data-err]:not(:focus-within):hover{box-shadow:inset 0 -5px 0 var(--rani)}
+.contact-err{display:flex;gap:8px;margin-top:auto;padding:0 18px 13px;font-size:16px;font-weight:700;line-height:1.3;animation:contact-down .3s var(--ease) both}
+.contact-err svg{flex:none;width:18px;height:18px;margin-top:1px;fill:var(--rani);stroke:#fff;stroke-width:2.4}
+.contact-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* sending: a dark roll winds across the button and back for as long as it takes */
+.contact-send{position:relative;overflow:clip;display:grid;place-items:center;width:100%;height:100px;background:var(--rani);color:#fff;transition:background var(--fast),scale var(--fast) var(--ease)}
+.contact-send span{position:relative;font-family:var(--poster);font-weight:900;text-transform:uppercase;font-kerning:none;line-height:1;white-space:nowrap}
+.contact-send:focus-visible{outline:4px solid var(--cobalt);outline-offset:4px}
+.contact-send:active{scale:.985}
+.contact-send[data-busy]{cursor:progress;scale:none}
+.contact-send i{position:absolute;inset:0;background:var(--oxblood);animation:contact-wind 1.5s var(--cut) infinite alternate both}
+.contact-send i::after{content:"";position:absolute;inset:0 -44px 0 auto;width:44px;background:linear-gradient(90deg,#2c0510,#4a0a1c 14%,#8a2a48 38%,#6d1833 52%,#4a0a1c 74%,#2c0510)}
+@keyframes contact-wind{from{transform:translateX(calc(-100% - 44px))}}
+@media (hover:hover){.contact-send:not([data-busy]):hover{background:var(--oxblood)}}
+
+/* it did not go through: a marigold slip comes out from under the button */
+.contact-note{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px;background:var(--p);color:var(--txt);scroll-margin-bottom:40px;animation:contact-down var(--mid) var(--cut) both}
+.contact-note p{font-size:var(--t-body);font-weight:600;line-height:1.4;text-wrap:pretty}
+.contact-note a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.contact-note .btn{flex:none}
+@keyframes contact-down{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+/* sent: a printed card unrolls across the whole sheet, and keeps its curl */
+.contact[data-sent]{grid-template-columns:minmax(0,1fr)}
+.contact-done{outline:none;scroll-margin-top:calc(var(--head) + 16px);margin-bottom:30px}
+.contact-print{position:relative;color:var(--txt)}
+.contact-card{position:relative;overflow:clip;background:var(--p);padding:44px 44px 52px;min-height:min(760px,100svh - var(--head) - 88px);animation:contact-down 1s var(--cut) both}
+/* the studio light falls on the robot only, so the paper behind the small white text stays full rani */
+.contact-card.lit::before{background:radial-gradient(34% 62% at 85% 40%,rgba(255,255,255,.19),transparent 70%),linear-gradient(0deg,rgba(40,0,20,.2),transparent 26%)}
+.contact-card>*{position:relative}
+.contact-sent{color:var(--txt);display:grid;gap:26px;justify-items:start;width:60%;margin-top:40px}
+.contact-sent>p{font-size:var(--t-lead);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.contact-sent dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px 24px;width:100%;font-size:17px;line-height:1.35}
+.contact-sent dl>[data-long]{grid-column:1/-1}
+.contact-sent dt{font-weight:500}
+.contact-sent dd{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.contact-sent .row{column-gap:20px}
+.contact-sent .btn-text{padding-inline:0}
+/* sliced at the hip: the foot of the card always covers the cut */
+.contact-card>.contact-bot{position:absolute;right:0;bottom:0;width:35%;aspect-ratio:640/1132;max-height:calc(100% - 32px)}
+.contact-bot .cut{width:100%;animation:contact-step .7s cubic-bezier(.3,1.4,.5,1) .75s both}
+.contact-card>.concept{position:absolute;left:auto;right:12px;bottom:12px}
+@keyframes contact-step{from{transform:translateX(115%) rotate(9deg)}}
+.contact-tube{position:absolute;inset:0;pointer-events:none;animation:contact-roll 1s var(--cut) both}
+.contact-tube>div{position:absolute;inset:auto -8px -26px;height:30px;box-shadow:0 18px 30px rgba(74,10,28,.28);animation:contact-thin 1s var(--cut) both;transform-origin:50% 0}
+@keyframes contact-roll{from{transform:translateY(-100%)}}
+@keyframes contact-thin{from{transform:scaleY(2.4)}}
+
+/* laptops: the whole card, curl included, on one screen */
+@media (min-width:1024px) and (max-height:800px){
+  .contact-card{padding-block:32px 24px}
+  .contact-sent{gap:16px;margin-top:26px}
+  .contact-sent dl{row-gap:10px}
+}
+@media (max-width:1023px){
+  .contact{grid-template-columns:minmax(0,1fr);gap:44px}
+  .contact-side{grid-template-columns:50%;gap:32px}
+  .contact-intro{width:auto}
+  .contact-wait{--w:270px;left:auto;right:5%;bottom:-54px;height:min(100% + 54px,480px)}
+  .contact-side>.concept{bottom:-32px}
+  .contact-sent{width:56%}
+  .contact-sent dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-card>.contact-bot{width:41%;max-height:calc(100% - 270px)}
+  .contact-card.lit::before{background:radial-gradient(40% 44% at 86% 62%,rgba(255,255,255,.19),transparent 70%),linear-gradient(0deg,rgba(40,0,20,.2),transparent 26%)}
+}
+@media (max-width:819px){
+  .contact{--slip:12px;gap:48px}
+  .contact-side{grid-template-columns:minmax(0,1fr);gap:26px}
+  .contact-intro{gap:22px}
+  .contact-intro .btn{max-width:calc(100% - 132px);padding-inline:14px}
+  /* he looks over the top of the slip */
+  .contact-wait{--w:152px;right:-14px;bottom:-48px;height:130px}
+  .contact-side>.concept{right:auto;left:0;bottom:-34px}
+  .contact-send{height:84px}
+  .contact-note{flex-direction:column;align-items:flex-start;padding:20px}
+  /* the print is the headline and the robot, seen whole on one screen; what they sent follows on a slip */
+  .contact-card{padding:28px 20px 0;min-height:0}
+  .contact-card>.contact-bot{position:relative;width:min(70%,max(37svh,220px));height:clamp(200px,41svh,400px);max-height:none;aspect-ratio:auto;margin:20px -8px 0 auto}
+  .contact-card.lit::before{background:radial-gradient(70% 46% at 66% 78%,rgba(255,255,255,.19),transparent 70%),linear-gradient(0deg,rgba(40,0,20,.2),transparent 26%)}
+  .contact-card>.concept{right:auto;left:12px}
+  .contact-sent{width:auto;margin-top:0;padding:58px 20px 28px;background:#fff}
+}
+@media (max-width:559px){
+  .contact-form{grid-template-columns:minmax(0,1fr)}
+  .contact-cell label{padding-inline:16px}
+  .contact-cell :is(input,select,textarea){padding-inline:16px}
+  .contact-err{padding-inline:16px}
+}
+@media (max-width:399px){
+  .contact-card>.contact-bot{width:min(56%,170px);height:clamp(150px,31svh,300px)}
+}

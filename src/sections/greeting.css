@@ -1,0 +1,57 @@
+.greet-stage{position:absolute;inset:0}
+.greet-h{position:absolute;left:var(--m);top:var(--top);z-index:2}
+
+/* the door: a hole cut in the marigold, the next paper showing through, and the cut flap folded back towards us */
+.greet-door{position:absolute;left:var(--door-x);right:var(--right);top:var(--top);bottom:7%;color:var(--txt);perspective:4200px;perspective-origin:100% 52%}
+.greet-hole{position:absolute;inset:0;overflow:hidden;background:var(--emerald);box-shadow:inset 0 22px 34px -14px rgba(0,30,20,.55),inset 20px 0 34px -16px rgba(0,30,20,.5)}
+/* the flap's shadow on the green, drawn in as it opens */
+.greet-cast{position:absolute;inset:0;transform-origin:100% 50%;transform:scaleX(.2);background:linear-gradient(270deg,rgba(0,34,22,.72),rgba(0,34,22,.6) 55%,transparent)}
+/* and on the marigold behind it */
+.greet-fall{position:absolute;transform-origin:0 50%;left:100%;top:1.5%;bottom:-1.5%;width:calc(var(--right)*.96);background:linear-gradient(90deg,rgba(74,10,28,.5),rgba(74,10,28,.14) 65%,transparent)}
+/* shut, it leaves a line of the green room showing all the way round */
+.greet-leaf{position:absolute;z-index:1;inset:5px;transform-origin:100% 50%;transform:rotateY(97deg);transform-style:preserve-3d;pointer-events:none}
+.greet-front,.greet-back{position:absolute;inset:0;backface-visibility:hidden}
+/* the free side shows the thickness of the paper, cut lighter than its face */
+.greet-front{background:linear-gradient(0deg,rgba(40,0,20,.13),transparent 24%) var(--marigold);border:solid color-mix(in oklab,var(--marigold) 45%,#fff);border-width:1px 0 1px 5px;box-shadow:0 0 22px rgba(0,34,22,.6)}
+.greet-dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,10,28,.26),rgba(74,10,28,.56))}
+.greet-back{transform:rotateY(180deg);background:linear-gradient(270deg,color-mix(in oklab,var(--marigold) 58%,#fff),color-mix(in oklab,var(--marigold) 80%,#fff) 60%,color-mix(in oklab,var(--marigold) 82%,var(--oxblood)));border-right:26px solid color-mix(in oklab,var(--marigold) 22%,#fff)}
+
+.greet-in{position:absolute;left:calc(var(--list) - var(--door-x));top:clamp(26px,5vh,54px);width:var(--text)}
+.greet-who{margin-top:14px;font-size:min(var(--t-lead),calc(var(--text)*.062));font-weight:600;line-height:1.2}
+.greet-list li{font-size:var(--t-lead);line-height:1.16;font-weight:700;text-wrap:balance}
+.greet-list li+li{margin-top:.6em}
+.greet-in .greet-list{margin-top:clamp(24px,5.4vh,60px)}
+.is-tall .greet-list li{font-size:22px}
+
+/* tablet held upright: the door is cut below the headline */
+.is-tall .greet-door{top:36%}
+
+.greet-bot{position:absolute;z-index:3;left:var(--bot-x);bottom:4.5%;height:var(--bot);transform-origin:45% 100%}
+.greet-bot img{position:relative;height:100%;width:auto}
+.greet-bot::before{content:"";position:absolute;left:14%;right:36%;bottom:-1.6%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(50,0,20,.6),transparent)}
+
+/* on his floor, their hems just behind his feet */
+.greet-guests{position:absolute;z-index:2;left:calc(var(--bot-x) - var(--guests) + var(--bot)*.03);bottom:4.9%;width:var(--guests)}
+.greet-guests .cut{position:relative;width:100%}
+.greet-step::before{content:"";position:absolute;left:4%;right:3%;bottom:-1.6%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(50,0,20,.5),rgba(50,0,20,.2) 60%,transparent)}
+
+@media (max-width:819px){
+  .greet-stage{position:relative;inset:auto;padding-top:var(--head);overflow:clip}
+  .greet-h{position:static;margin-left:var(--m)}
+  .greet-scene{position:relative;margin-top:26px;height:calc(var(--bot) + 4px)}
+  .greet-door{top:0;bottom:0}
+  .greet-in{top:20px}
+  .greet-who{margin-top:10px;font-size:17px;line-height:1.15;text-wrap:balance}
+  /* his feet are on the paper laid in front, so only the guests are cropped by it */
+  .greet-bot{z-index:6;bottom:-24px}
+  /* they come from the right here, and stand in the doorway with him, a step nearer to us */
+  .greet-guests{z-index:4;left:calc(var(--list) - 6px);bottom:calc(var(--guests-h)*-.3)}
+  .greet-guests .cut{scale:-1 1}
+  .greet-step::before{content:none}
+  .greet .concept{left:auto;right:0;bottom:10px}
+  /* a second length of marigold laid over the foot of the picture */
+  .greet-list{position:relative;z-index:5;padding:30px var(--m) calc(var(--roll) + 34px);background:var(--p);box-shadow:0 -1px 0 color-mix(in oklab,var(--marigold) 45%,#fff),0 -16px 34px rgba(74,10,28,.42)}
+  .greet-list li{font-size:20px}
+}
+/* without motion the next roll lies still across the end of this sheet: leave it its own length of paper */
+@media (prefers-reduced-motion:reduce) and (min-width:820px){.greet .uncover{padding-bottom:var(--roll);box-sizing:content-box}}

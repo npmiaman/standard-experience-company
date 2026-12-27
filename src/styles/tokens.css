@@ -1,0 +1,30 @@
+:root{
+  /* the rolls in the store cupboard */
+  --rani:#D9105F; --cobalt:#2036D8; --marigold:#FFB000; --powder:#FFC4D6; --emerald:#00704B; --oxblood:#4A0A1C; --blush:#FDEEF3;
+  --poster:"Anybody","Arial Narrow",system-ui,sans-serif; --sans:"Hanken Grotesk Variable","Hanken Fallback",system-ui,sans-serif;
+
+  /* reading sizes */
+  --t-lead:clamp(20px,1.7vw,26px); --t-body:clamp(17px,1.3vw,20px); --t-small:15px;
+  /* quiet heading sizes, for .h2 and .h3 */
+  --t-h2:clamp(40px,5.6vw,92px); --t-h3:clamp(30px,3.1vw,54px);
+
+  --m:max(16px,2.8vw);                    /* page margin, same as M in useView() */
+  --head:92px;                            /* the header bar is 72px; no heading starts above this line */
+  --top:max(var(--head),11.5vh);          /* where poster type starts on a full sheet */
+  --s5:clamp(72px,12svh,130px);         /* section padding */
+  --roll:clamp(52px,9.5svh,96px);         /* diameter of a paper roll */
+
+  --ease:cubic-bezier(.2,.8,.2,1);        /* things arriving */
+  --cut:cubic-bezier(.7,0,.2,1);          /* paper being pulled */
+  --fast:.2s; --mid:.45s;
+}
+@media (max-width:819px){:root{--head:76px;--top:max(var(--head),10.5svh)}}
+
+/* Each paper sets: --p the paper, --ink poster type (large only), --txt reading text, --btn/--btn-t the solid button */
+.paper-rani{--p:var(--rani);--ink:var(--powder);--txt:#fff;--btn:#fff;--btn-t:var(--oxblood)}
+.paper-cobalt{--p:var(--cobalt);--ink:var(--marigold);--txt:#fff;--btn:#fff;--btn-t:var(--oxblood)}
+.paper-marigold{--p:var(--marigold);--ink:var(--oxblood);--txt:var(--oxblood);--btn:var(--oxblood);--btn-t:#fff}
+.paper-powder{--p:var(--powder);--ink:var(--rani);--txt:var(--oxblood);--btn:var(--oxblood);--btn-t:#fff}
+.paper-emerald{--p:var(--emerald);--ink:var(--powder);--txt:#fff;--btn:#fff;--btn-t:var(--oxblood)}
+.paper-oxblood{--p:var(--oxblood);--ink:var(--powder);--txt:var(--powder);--btn:var(--powder);--btn-t:var(--oxblood)}
+.paper-white{--p:#fff;--ink:var(--cobalt);--txt:var(--oxblood);--btn:var(--rani);--btn-t:#fff}

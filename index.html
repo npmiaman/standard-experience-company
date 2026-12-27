@@ -3,14 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0c" />
-    <meta name="description" content="Meet Naman, a humanoid robot photo booth and interactive greeting experience for weddings, corporate events and brand activations." />
+    <meta name="theme-color" content="#D9105F" />
+    <meta name="description" content="Hire Naman, a real humanoid robot, as your photo booth and guest greeter at weddings, corporate events, brand activations and launches." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" type="image/webp" href="/images/hero-1600.webp" imagesrcset="/images/hero-960.webp 960w, /images/hero-1600.webp 1600w, /images/hero-2560.webp 2560w" imagesizes="(max-width: 819px) 130vh, 100vw" />
-    <title>The Robot Photo Booth | Standard Experience Company</title>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/anybody.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-latin.woff2" crossorigin />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/cuts/five-guest-1000.webp" imagesrcset="/cuts/five-guest-600.webp 600w, /cuts/five-guest-1000.webp 1000w, /cuts/five-guest-1339.webp 1339w" imagesizes="(max-width: 819px) 92vw, 52vw" />
+    <link rel="preload" as="image" type="image/webp" href="/cuts/five-bot-1000.webp" imagesrcset="/cuts/five-bot-600.webp 600w, /cuts/five-bot-1000.webp 1000w, /cuts/five-bot-1339.webp 1339w" imagesizes="(max-width: 819px) 92vw, 52vw" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <title>Robot photo booth and guest greeter for events | Standard Experience Company</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The first screen, drawn before the script arrives, which then replaces it with src/sections/Hero.tsx.
+         Same words, sizes and class names: change the two together. -->
+    <div id="root">
+      <div class="hero-track"><section class="hero paper-rani" id="shell">
+        <h1 class="poster hero-type"><span>Invite</span> <span>Naman.</span></h1>
+        <div class="five">
+          <img class="cut five-guest" alt="" src="/cuts/five-guest-1000.webp" srcset="/cuts/five-guest-600.webp 600w, /cuts/five-guest-1000.webp 1000w, /cuts/five-guest-1339.webp 1339w" sizes="(max-width: 819px) 92vw, 52vw" width="1339" height="1325" />
+          <img class="cut five-bot" alt="" src="/cuts/five-bot-1000.webp" srcset="/cuts/five-bot-600.webp 600w, /cuts/five-bot-1000.webp 1000w, /cuts/five-bot-1339.webp 1339w" sizes="(max-width: 819px) 92vw, 52vw" width="1339" height="1325" />
+          <span class="concept">Concept visual</span>
+        </div>
+        <div class="hero-copy">
+          <p>Hire Naman, a real humanoid robot, as your photo booth and guest greeter. He welcomes and poses with guests at weddings, corporate events, brand activations and launches.</p>
+          <div class="row"><a class="btn" href="#contact">Tell us about your event</a><a class="btn btn-plain" href="#experience">See what Naman does</a></div>
+        </div>
+      </section></div>
+      <script>
+        // The arithmetic of Hero.tsx and Poster.tsx for these two words: [narrowest, widest, bearing of the first letter]
+        (function () {
+          var W = document.documentElement.clientWidth, H = Math.max(innerHeight, 540), m = W < 820, M = Math.max(16, W * 0.028), full = W - 2 * M
+          var tall = !m && H > W, pair = tall ? W * 0.62 : Math.min(H * 0.66, W * 0.52), left = W - M - pair * 1.016 - W * 0.012, el = document.getElementById("shell")
+          var words = [[1789, 5246, 112, full, H * (m ? 0.115 : tall ? 0.2 : 0.235)], [2502, 6547, 70, m || tall ? full : left, H * (m ? 0.1 : tall ? 0.17 : 0.18)]]
+          words.forEach(function (x, i) {
+            var s = el.querySelectorAll("h1 span")[i].style, size = x[4] / 0.675, k = ((x[3] / size) * 1000 - x[0]) / (x[1] - x[0])
+            if (k < 0) { k = 0; size = (x[3] / x[0]) * 1000 }
+            if (k > 1) { k = 1; size = Math.min((x[3] / x[1]) * 1000, size * 1.125) }
+            s.cssText = "font-size:" + size + "px;font-stretch:" + (50 + k * 100) + "%;height:" + size * 0.675 + "px;margin-left:" + -(6 + (x[2] - 6) * k) / 1000 + "em;margin-top:" + (i ? x[4] * 0.16 : 0) + "px"
+          })
+          if (!m) { el.querySelector(".five").style.height = pair + "px"; el.querySelector(".hero-copy").style.width = (tall ? left - 8 : Math.min(left * 0.8, 500, W * 0.355 - M)) + "px" }
+        })()
+      </script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,83 @@
+/* 1. One figure, one name, a lot of blue. Everything is measured from his height, --b: his hand is .68 of the way up, his fingertips .52 across */
+.exp{--b:min(84vh,74vw);--floor:calc(3vh + var(--lift));--lift:0px}
+.exp-bot{position:absolute;z-index:2;left:calc(40vw - var(--b)*.535);bottom:var(--floor);transform-origin:36% 98%}
+.exp-bot .cut{height:var(--b);width:auto;}
+/* the live one: his soles are 3.3% up his 9 by 20 frame */
+.exp-live .humanoid{inset:auto auto calc(var(--b)*-.022) calc(var(--b)*-.05);height:calc(var(--b)*1.13);width:auto;aspect-ratio:9/20}
+.exp-live:has(.humanoid[data-drawn])>.cut,.exp-floor:has(+.exp-bot [data-drawn]){visibility:hidden}
+/* asking for another move: on the line of the words, just above their three lines (.exp-bot stands on --floor, the words 13vh up) */
+.exp .humanoid-ask{position:absolute;z-index:3;left:calc(var(--b)*.535);bottom:calc(10vh + var(--t-lead)*4.02 + 26px);display:flex;align-items:center;gap:14px}
+.exp .humanoid-ask .dab{position:static;width:clamp(84px,11vh,120px)}
+.exp .humanoid-pause{min-height:44px;padding:4px 16px;background:var(--oxblood);color:#fff;font-size:16px}
+.exp .humanoid-pause:hover{background:#fff;color:var(--oxblood)}
+.exp-floor{position:absolute;z-index:1;left:calc(40vw - var(--b)*.535 + var(--b)*.03);bottom:calc(var(--floor) - var(--b)*.03);width:calc(var(--b)*.36);height:calc(var(--b)*.075);background:radial-gradient(closest-side,rgba(5,5,50,.62),rgba(5,5,50,.28) 55%,transparent)}
+.exp-type{position:absolute;left:40vw;top:max(var(--head),14.5vh)}
+.exp-say{position:absolute;left:40vw;bottom:calc(13vh + var(--lift));max-width:25em;font-size:var(--t-lead);line-height:1.34;font-weight:600;text-wrap:pretty}
+
+/* 2. Three rolls over the same picture, which stays where it is behind them */
+.exp-trio{overflow-x:clip;position:relative;z-index:2;margin-top:-100vh;display:grid;grid-template-columns:38fr 28fr 34fr;height:calc(46vw + 57vh);pointer-events:none}
+.exp-roll{position:relative;z-index:1;min-width:0;pointer-events:auto}
+.exp-roll>.roll{--roll:clamp(44px,8svh,80px)}
+.exp-roll.is-pose{z-index:2;margin-top:min(15vh,9.4vw)}
+.exp-roll.is-pose>.roll{--roll:clamp(32px,5svh,52px)}
+.exp-roll.is-home{z-index:3;margin-top:min(25vh,15.6vw)}
+.exp-roll.is-home>.roll{--roll:clamp(38px,6.4svh,64px)}
+.exp-in{position:relative;height:100%;overflow:hidden;background:var(--p);color:var(--txt);padding:clamp(64px,10vh,100px) var(--m) 0}
+.exp-in>p{position:relative;z-index:2;margin-top:2.6vh;font-size:var(--t-body);line-height:1.4;font-weight:500;max-width:21em;text-wrap:pretty}
+/* a print of the arrival, larger than its paper */
+.exp-scene{position:absolute;left:12%;bottom:calc(var(--roll)*.7);width:104%;padding:2.6% 2.6% 8%;background:#fff;rotate:-3.5deg;box-shadow:0 18px 40px rgba(74,10,28,.36)}
+.exp-scene img,.exp-print img{filter:brightness(1.18)}
+.exp-scene img{width:100%;height:auto;aspect-ratio:1.04;object-fit:cover}
+.exp-scene>.concept,.exp-print>.concept{right:auto;left:0;bottom:0;background:none;color:var(--oxblood);white-space:nowrap}
+.exp-scene>.concept{bottom:1.2%;left:2%}
+/* a small group under a lot of air */
+.is-pose .exp-in{display:flex;flex-direction:column;padding:0}
+.exp-group{position:relative;flex:1 1 0;min-height:0}
+.exp-group>.cut{position:absolute;left:4%;bottom:-6vh;width:min(94%,58vh)}
+.exp-group>.concept{right:auto;left:var(--m);bottom:clamp(40px,6.4vh,64px)}
+.exp-front{position:relative;z-index:2;background:var(--p);color:var(--txt);padding:clamp(40px,6vh,58px) var(--m) calc(var(--roll) + 5vh)}
+.exp-front>.roll{--roll:clamp(30px,4.6svh,46px)}
+.exp-front>p{margin-top:2.6vh;font-size:var(--t-body);line-height:1.4;font-weight:500;max-width:calc(100% - 3.2vw);text-wrap:pretty}
+/* one print has landed across the join of two papers */
+.is-home .exp-in{display:flow-root;overflow:visible}
+
+.exp-nb{white-space:nowrap}
+/* the pile */
+.exp-pile{position:absolute;right:var(--m);bottom:calc(var(--roll) + 50px);width:min(28vw,20vw + 12vh);aspect-ratio:1/.74}
+.exp-toss{position:absolute;inset:0}
+.exp-print{position:absolute;padding:4% 4% 13%;background:#fff;box-shadow:0 16px 34px rgba(0,30,20,.42)}
+.exp-print img{width:100%;height:auto;object-fit:cover}
+.exp-print.is-a{width:66%;right:2%;top:-2%;rotate:7deg}.is-a img{aspect-ratio:1.32}
+.exp-print.is-b{width:51%;left:-27%;top:20%;rotate:-13deg;background:var(--marigold)}.is-b img{aspect-ratio:.96}
+.exp-print.is-c{width:47%;right:27%;bottom:0;rotate:3deg}.is-c img{aspect-ratio:1/1.08}
+
+/* phones, and tablets held upright: the headline spans the sheet and the words hang under his hand */
+@media (max-width:819px),(max-aspect-ratio:1/1){
+  .exp{--b:min(60vh,118vw);--floor:calc(5vh + var(--lift))}
+  .exp-bot{left:-1vw}
+  .exp-floor{left:calc(var(--b)*.03 - 1vw)}
+  .exp-type{left:var(--m);top:var(--top)}
+  .exp-say{left:calc(var(--b)*.355);right:var(--m);bottom:var(--floor);height:calc(var(--b)*.59);max-width:22em;font-size:clamp(16px,4.6vw,26px)}
+}
+@media (max-width:819px){
+  .exp-trio{display:block;height:auto}
+  .exp-roll.exp-roll{margin-top:0}
+  .exp-roll>.roll.roll{--roll:clamp(40px,7svh,60px)}
+  .exp-in{height:auto;padding-top:64px}
+  .exp-in>p{margin-top:18px}
+  .exp-scene{position:relative;left:3vw;bottom:auto;width:100vw;margin:34px 0 calc(var(--roll) + 34px)}
+  .exp-group{flex:none;padding-top:64px;overflow:hidden}
+  .exp-group>.cut{position:relative;left:5vw;bottom:auto;width:86vw;margin:0 0 -24vw}
+  .exp-front{padding-bottom:calc(var(--roll) + 40px)}
+  .exp-front>p{margin-top:18px;max-width:none}
+  .exp-pile{position:relative;right:auto;bottom:auto;width:auto;margin:44px 0 calc(var(--roll) + 56px);aspect-ratio:1/.86}
+  .exp-print.is-a{width:74%;right:0}.exp-print.is-b{width:50%;left:-2%;top:12%}.exp-print.is-c{width:54%;right:9%}
+}
+/* nothing is pinned here, so the still picture is drawn that much taller and the three rolls lie over its foot, with no seam and nobody's feet covered */
+@media (max-height:539px),(prefers-reduced-motion:reduce){
+  .exp{--over:min(25vh,15.6vw);--lift:calc(var(--over) + clamp(44px,8svh,80px))}
+  .exp .still{height:calc(max(100vh,540px) + var(--lift))}
+  .exp-trio{margin-top:calc(-1*var(--over))}
+  .exp .still>.concept{bottom:calc(14px + var(--lift))}
+}
+@media (max-width:819px) and (max-height:539px),(max-width:819px) and (prefers-reduced-motion:reduce){.exp{--over:0px;--lift:clamp(40px,7svh,60px)}}

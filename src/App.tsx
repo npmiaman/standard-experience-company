@@ -1,238 +1,55 @@
 import * as React from "react"
-import { BOOTH, BRAND, GREETING, NAV, OCCASIONS, ROBOT, STEPS, WHATSAPP_NUMBER } from "@/content"
-import { Arrow, Concept, Photo, scrollToId, Split } from "@/components/ui"
-import { KineticNavigation } from "@/components/ui/sterling-gate-kinetic-navigation"
-import { FrameStudio } from "@/components/FrameStudio"
-import { GreeterRobot } from "@/components/GreeterRobot"
-import { Contact } from "@/components/Contact"
-import { storyboard } from "@/motion"
+import { goTo, scrollToId } from "@/components/ui"
+import { useRefresh } from "@/motion"
+import { Header } from "@/sections/Header"
+import { Hero } from "@/sections/Hero"
+import { Experience } from "@/sections/Experience"
+import { Booth } from "@/sections/Booth"
+import { Frames } from "@/sections/Frames"
+import { Greeting } from "@/sections/Greeting"
+import { Moves } from "@/sections/Moves"
+import { Occasions } from "@/sections/Occasions"
+import { How } from "@/sections/How"
+import { Finale } from "@/sections/Finale"
+import { Contact } from "@/sections/Contact"
+import { Footer } from "@/sections/Footer"
 
-const go = (id: string) => (e: React.MouseEvent) => {
-  e.preventDefault()
-  scrollToId(id)
-}
-
-function Nav() {
-  const [active, setActive] = React.useState("")
-  const [solid, setSolid] = React.useState(false)
-
-  React.useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" })
-    document.querySelectorAll("main section[id]").forEach((s) => io.observe(s))
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      io.disconnect()
-    }
-  }, [])
-
-  return <KineticNavigation brand={BRAND} items={NAV} active={active} solid={solid} onNavigate={scrollToId} />
-}
-
-/** The pinned photo booth. Scrolling takes the next picture. */
-function Booth() {
-  const root = React.useRef<HTMLElement>(null)
-  const [step, setStep] = React.useState(0)
-  const last = BOOTH.length - 1
-
-  React.useEffect(() => {
-    const el = root.current!
-    let frame = 0
-    const read = () => {
-      frame = 0
-      const r = el.getBoundingClientRect()
-      const p = -r.top / (r.height - window.innerHeight)
-      setStep(Math.min(last, Math.max(0, Math.floor(p * BOOTH.length))))
-    }
-    const on = () => { frame ||= requestAnimationFrame(read) }
-    read()
-    window.addEventListener("scroll", on, { passive: true })
-    window.addEventListener("resize", on)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", on)
-      window.removeEventListener("resize", on)
-    }
-  }, [last])
-
-  const jump = (i: number) => {
-    const el = root.current!
-    const top = el.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + ((i + 0.5) / BOOTH.length) * (el.offsetHeight - window.innerHeight), behavior: "smooth" })
-  }
-
-  return (
-    <section className="booth" id="photo-booth" aria-labelledby="booth-h" ref={root}>
-      <div className="booth-stage" data-step={step}>
-        <div className="shots">
-          {BOOTH.map((b, i) => (
-            <div className="shot" key={i} data-on={step === i || undefined} aria-hidden={step !== i} style={{ "--p": b.pos, "--pp": b.phonePos } as React.CSSProperties}>
-              <Photo name={b.image} alt={b.alt} sizes="(max-width: 819px) 110vh, 100vw" />
-            </div>
-          ))}
-          <div className="finder" aria-hidden="true"><i /><i /><i /><i /></div>
-          <div className="phone" aria-hidden={step !== last}>
-            <div className="phone-in">
-              <p>Your photographs</p>
-              <div className="phone-grid">
-                {(["pose", "wedding", "corporate", "meet"] as const).map((n, i) => <Photo key={n} name={n} alt="" sizes="320px" pos={i === 2 ? "20% 30%" : "50% 30%"} />)}
-              </div>
-            </div>
-          </div>
-          <Concept />
-        </div>
-        <div className="booth-shade" />
-        {step > 0 && <div className="flash" key={step} aria-hidden="true" />}
-        <div className="wrap booth-copy">
-          <Split text="Not Your Usual Photo Booth." id="booth-h" className="h2" />
-          <ol className="points">
-            {BOOTH.map((b, i) => (
-              <li key={b.text} data-on={step === i || undefined}><button onClick={() => jump(i)} aria-current={step === i ? "step" : undefined}>{b.text}</button></li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
+/** The order of the paper rolls. Each section owns its markup, styles and motion. */
 export default function App() {
-  const root = React.useRef<HTMLDivElement>(null)
+  const main = React.useRef<HTMLElement>(null)
   const [preset, setPreset] = React.useState<{ type: string } | null>(null)
+  useRefresh(main)
 
-  React.useLayoutEffect(() => (root.current ? storyboard(root.current) : undefined), [])
+  // arriving with a #section in the address: the page is drawn by script, so the browser cannot do this itself
   React.useEffect(() => {
-    if (location.hash === "#contact") setTimeout(() => scrollToId("contact"), 400)
+    const id = location.hash.slice(1)
+    if (!id) return
+    const t = setTimeout(() => scrollToId(id, true), 150)
+    return () => clearTimeout(t)
   }, [])
 
-  const plan = (type: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
+  const pick = (type: string) => {
     setPreset({ type })
     scrollToId("contact")
   }
 
   return (
-    <div ref={root} className="site">
-      <a className="skip" href="#experience" onClick={go("experience")}>Skip to content</a>
-      <Nav />
-      <main>
-        <section className="hero" id="top">
-          <div className="hero-art"><Photo name="hero" eager sizes="(max-width: 819px) 130vh, 100vw" alt="A white humanoid robot waves among laughing wedding guests under chandeliers" /></div>
-          <div className="hero-shade" />
-          <div className="wrap hero-copy">
-            <h1 className="h1">Give Your Guests an Experience They'll Never Forget.</h1>
-            <p>Meet {ROBOT}, a humanoid robot photo booth and interactive greeting experience designed to make weddings, corporate events and brand activations unforgettable.</p>
-            <div className="row">
-              <a className="btn btn-light btn-xl" href="#contact" onClick={go("contact")}>Enquire for Your Event <Arrow /></a>
-              <a className="btn btn-line btn-xl" href="#experience" onClick={go("experience")}>Explore the Experience</a>
-            </div>
-          </div>
-          <GreeterRobot hero />
-          <a className="cue" href="#experience" onClick={go("experience")} aria-label="Scroll to the experience"><i /></a>
-          <Concept />
-        </section>
-
-        <section className="sec" id="experience" aria-labelledby="exp-h">
-          <div className="wrap head">
-            <Split text="Meet Your Event's Most Unexpected Guest." id="exp-h" />
-            <p className="lede" data-rv>Imagine walking into an event and being greeted by {ROBOT}, a real humanoid robot. Guests can interact with it, pose for photographs and take home a memory unlike any other.</p>
-          </div>
-          <div className="wide-art" data-zoom><Photo name="friends" alt="Three friends in black tie pose with the robot, all with folded arms" sizes="100vw" pos="70% 30%" /><Concept /></div>
-          <div className="wrap blocks">
-            <article data-rv>
-              <div className="block-art"><Photo name="meet" alt="A guest laughs as the robot waves to her" sizes="(max-width: 819px) 100vw, 33vw" /></div>
-              <h3>Meet {ROBOT}</h3>
-              <p>Our humanoid robot welcomes guests and interacts with them.</p>
-            </article>
-            <article data-rv>
-              <div className="block-art"><Photo name="pose" alt="A guest high-fives the robot for a photograph" sizes="(max-width: 819px) 100vw, 33vw" /></div>
-              <h3>Strike a Pose</h3>
-              <p>Guests take fun, professionally captured photographs with {ROBOT}.</p>
-            </article>
-            <article data-rv>
-              <div className="block-art keep">
-                <div className="mini mini-b"><Photo name="corporate" alt="" sizes="260px" pos="20% 30%" /></div>
-                <div className="mini"><Photo name="wedding" alt="A framed print of guests with the robot" sizes="300px" pos="30% 30%" /></div>
-              </div>
-              <h3>Take the Memory Home</h3>
-              <p>Photographs are delivered digitally, with optional branded photo frames and AI-generated portraits.</p>
-            </article>
-          </div>
-        </section>
-
+    <div className="site">
+      <a className="skip" href="#experience" onClick={goTo("experience")}>Skip to content</a>
+      <Header />
+      <main ref={main}>
+        <Hero />
+        <Experience />
         <Booth />
-        <FrameStudio />
-
-        <section className="greet" id="greeting" aria-labelledby="greet-h">
-          <div className="greet-art" data-zoom><Photo name="greeting" alt="The robot welcomes four elegantly dressed guests at the entrance of a luxury venue at night" sizes="(max-width: 819px) 130vw, 100vw" pos="50% 30%" /><Concept /></div>
-          <div className="wrap greet-copy">
-            <Split text="An Experience That Welcomes Everyone." id="greet-h" />
-            <ul>{GREETING.map((g) => <li key={g} data-rv>{g}</li>)}</ul>
-          </div>
-        </section>
-
-        <section className="sec wrap moves" id="moves" aria-labelledby="moves-h">
-          <div className="moves-head">
-            <Split text={`${ROBOT} Does More Than Wave.`} id="moves-h" />
-            <p className="lede" data-rv>Posing with guests, taking the photo, showing the way, joining the dance floor. Choose a moment to see it.</p>
-          </div>
-          <GreeterRobot />
-        </section>
-
-        <section className="sec" id="occasions" aria-labelledby="occ-h">
-          <div className="wrap"><Split text="Made for Every Occasion." id="occ-h" /></div>
-          <div className="occ">
-            {OCCASIONS.map((o) => (
-              <a key={o.title} href="#contact" onClick={plan(o.type)}>
-                <Photo name={o.image} alt={o.alt} pos={o.pos} sizes="(max-width: 819px) 100vw, 45vw" />
-                <div><h3>{o.title}</h3><p>{o.text}</p><span>Enquire <Arrow /></span></div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section className="sec wrap how" id="how" aria-labelledby="how-h">
-          <Split text="We Bring the Experience to You." id="how-h" />
-          <ol>{STEPS.map((s, i) => <li key={s} data-rv><span aria-hidden="true">{i + 1}</span><p>{s}</p></li>)}</ol>
-        </section>
-
-        <section className="fin" aria-labelledby="fin-h">
-          <div className="fin-stage">
-            <div className="fin-window"><Photo name="group" alt="Guests gathered around the robot, laughing" pos="50% 20%" sizes="(max-width: 819px) 130vh, 100vw" /><Concept /></div>
-            <div className="fin-copy wrap">
-              <h2 className="h2 h2-xl" id="fin-h">Make Your Next Event Unforgettable.</h2>
-              <p className="lede">Bring a humanoid robot photo booth and interactive guest experience to your next event.</p>
-              <a className="btn btn-light btn-xl" href="#contact" onClick={go("contact")}>Plan Your Experience <Arrow /></a>
-            </div>
-          </div>
-        </section>
-
+        <Frames />
+        <Greeting />
+        <Moves />
+        <Occasions onPick={pick} />
+        <How />
+        <Finale />
         <Contact preset={preset} />
       </main>
-
-      <footer className="foot">
-        <div className="wrap foot-row">
-          <p>A humanoid robot photo booth and guest greeting experience for events.</p>
-          <nav aria-label="Footer">
-            {NAV.map((n) => <a key={n.id} href={"#" + n.id} onClick={go(n.id)}>{n.label}</a>)}
-          </nav>
-          <nav aria-label="Contact links">
-            <a href="#contact" onClick={go("contact")}>Enquire</a>
-            {WHATSAPP_NUMBER && <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">WhatsApp</a>}
-          </nav>
-        </div>
-        <p className="wordmark" aria-label={BRAND}>
-          {BRAND.split(" ").map((w, i) => (
-            <span key={i} className="word" aria-hidden="true">{w.split("").map((c, j) => <span key={j} className="ch">{c}</span>)}</span>
-          ))}
-        </p>
-        <div className="wrap legal">
-          <p>© {new Date().getFullYear()} {BRAND}</p>
-          <p>The images on this site are concept visuals made to show the experience. They are not photographs of past events, and the robot at your event may look different.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

@@ -1,0 +1,69 @@
+/* Naman's studio. Layers from the back: paper, falling roll, Naman, his photographs, the rack of papers. */
+/* clip, not hidden: tabbing to the rack must not be able to scroll it */
+.mv{position:absolute;inset:0;overflow:clip}
+.mv-paper{position:absolute;inset:0;background:var(--p);color:var(--txt);overflow:hidden;isolation:isolate}
+.mv-head .poster{color:var(--txt)}
+.mv-print{position:absolute}
+.mv-print.is-low{display:flex;flex-direction:column-reverse}
+.mv-say{margin-top:clamp(18px,3.4vh,34px);max-width:13em;font-size:clamp(20px,1.9vw,30px);line-height:1.2;font-weight:700;text-wrap:balance}
+.is-low>.mv-say{margin:0 0 clamp(26px,4.6vh,48px)}
+.mv-tag>.concept{bottom:calc(var(--rack) + 30px)}
+/* on the side away from their feet */
+.mv-tag>.concept{left:auto;right:var(--m)}
+.mv-tag:is(.is-right,.is-centre)>.concept{right:auto;left:var(--m)}
+.mv-ask{display:none}
+.mv-roll{position:absolute;inset:0 0 auto;height:var(--roll);visibility:hidden}
+
+.mv-stage{position:absolute;inset:0}
+.mv-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mv-still{position:absolute;width:auto;translate:-50% 0}
+
+/* photographs, landing on one another */
+/* always clear of the "Concept visual" tag */
+.mv-pile{position:absolute;bottom:calc(var(--rack) + 48px);left:calc(var(--m) + 30vw);width:min(14vw,21.5vh,260px);aspect-ratio:1.24;pointer-events:none}
+.mv-pile.is-left,.mv-pile.is-centre{left:auto;right:calc(var(--m) + 14vw)}
+.mv-shot{position:absolute;inset:0 auto auto 0;width:100%;container-type:inline-size;padding:4.5% 4.5% 0;background:#fff;color:var(--oxblood);box-shadow:0 16px 34px rgba(74,10,28,.34);visibility:hidden;will-change:transform}
+.mv-shot canvas{display:block;width:100%;height:auto}
+.mv-shot span{display:block;padding:4.4cqw 0 4.8cqw;font-family:var(--poster);font-weight:900;font-stretch:78%;font-size:5.8cqw;line-height:1;text-align:center;white-space:nowrap}
+.mv-shot:nth-child(1){rotate:-7deg}
+.mv-shot:nth-child(2){rotate:5deg;left:30%;top:4%}
+.mv-shot:nth-child(3){rotate:-2deg;left:12%;top:-6%}
+
+/* the rack: a strip of each paper. The one that is up stands proud of the others */
+.mv-rack{position:absolute;inset:auto 0 0;height:var(--rack);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));right:88px}
+.mv[data-live=no] .mv-rack{right:0}
+.mv-rack button{position:relative;height:calc(100% + 34px);padding:0 10px 34px;background:var(--p);color:var(--txt);font-size:clamp(15px,1.25vw,19px);line-height:1.1;font-weight:700;text-wrap:balance;box-shadow:0 -6px 18px rgba(74,10,28,.2);transition:translate var(--mid) var(--ease)}
+.mv-rack button::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent)}
+.mv-rack button[aria-pressed=true]{translate:0 -20px;background:#fff;color:var(--oxblood);z-index:1}
+.mv-rack button:focus-visible{outline-offset:-7px;outline-color:currentColor;z-index:2}
+@media (hover:hover){.mv-rack button:not([aria-pressed=true]):hover{translate:0 -12px}}
+.mv-rack button:not([aria-pressed=true]):focus-visible{translate:0 -12px}
+/* the last thing on the rack: everything here moves on its own, so it can be stopped */
+.mv-pause{position:absolute;right:0;bottom:0;width:88px;height:var(--rack);background:var(--oxblood);color:#fff;font-size:16px;font-weight:700}
+.mv-pause:hover{background:#fff;color:var(--oxblood)}
+.mv-pause:focus-visible{outline-offset:-7px}
+
+@media (max-width:819px){
+  .mv-rack{right:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+  .mv-rack button{height:100%;padding:0 6px;font-size:15px;box-shadow:0 -4px 12px rgba(74,10,28,.16)}
+  .mv-rack button[aria-pressed=true]{translate:0 -6px;box-shadow:0 6px 0 #fff,0 -4px 12px rgba(74,10,28,.16)}
+  .mv-rack button:not([aria-pressed=true]):focus-visible{translate:none}
+  .mv-say{margin-top:0;max-width:none;font-size:16px;line-height:1.25}
+  .mv-pause{right:auto;left:0;bottom:var(--rack);width:72px;height:44px;font-size:15px}
+  .mv-tag>.concept{bottom:calc(var(--rack) + 9px)}
+  .mv-ask{display:block;position:absolute;left:84px;bottom:var(--rack);font-size:15px;line-height:44px;font-weight:700}
+  .mv[data-live=no] .mv-ask{left:var(--m)}
+}
+/* on phones the prints keep to the free corner beside everyone's feet, too small there for a caption */
+.mv-pile.is-stacked{left:auto;bottom:calc(var(--rack) + 68px);right:calc(var(--m) * .6 + 8px);width:clamp(100px,27vw,220px)}
+@media (max-width:819px){.mv-pile.is-stacked{bottom:calc(var(--rack) + 46px);width:clamp(76px,22vw,150px)}}
+.is-stacked .mv-shot{padding-bottom:4.5%}
+.is-stacked .mv-shot span{display:none}
+.is-stacked .mv-shot:nth-child(2){left:4%;top:-14%}
+.is-stacked .mv-shot:nth-child(3){left:-5%;top:-24%}
+@media (min-width:820px) and (max-aspect-ratio:1/1){.mv-say{margin-top:0;max-width:none;font-size:22px}}
+
+/* without pinning, the next roll rests on the foot of this sheet: leave it room, so it does not cover the rack */
+@media (max-height:539px),(prefers-reduced-motion:reduce){.moves .uncover{padding-bottom:var(--roll)}}
+/* and nothing moves then, so there is nothing to pause */
+@media (prefers-reduced-motion:reduce){.mv-pause{display:none}.mv .mv-rack{right:0}.mv .mv-ask{left:var(--m)}}

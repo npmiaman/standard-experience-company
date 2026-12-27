@@ -1,4 +1,4 @@
-/** Two faceless figures in evening wear who join the robot. They are lit up when they are needed and fade into the dark when not. */
+/** Two faceless figures in evening wear who join the robot. The stage lights them up when they are needed. */
 import { Color, CylinderGeometry, DoubleSide, Group, MeshPhysicalMaterial, SphereGeometry } from "three"
 import { add, ball, hoop, Rig } from "./rig"
 import { bell, loft, seam, toFront } from "./shape"

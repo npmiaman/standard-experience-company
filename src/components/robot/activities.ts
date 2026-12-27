@@ -21,6 +21,8 @@ export type Activity = {
   /** Seconds at which a photo is taken, and the part of the scene that ends up on the print: middle x, middle y, width */
   shots?: number[]
   print?: V3
+  /** He holds the camera himself, so he is not in the picture */
+  behind?: boolean
 }
 
 const OPEN = [0.15, 0.04, 0.03, 0.05, 0.08]
@@ -43,13 +45,26 @@ const V_SIGN: Hand = { at: [-1.02, 8.1, 1.5], elbow: [-0.5, -1, 0], fingers: [-0
 const PRAY: Hand = { at: [-0.13, 7.55, 1.2], elbow: [-1, -0.55, 0.05], fingers: [0.02, 1, 0.12], palm: [1, 0, 0], curl: [0, 0.01, 0.01, 0.01, 0.01] }
 const CLASP: Hand = { at: [-0.42, 6.35, 0.95], elbow: [-1, -0.1, -0.5], fingers: [0.85, -0.5, 0.15], palm: [0.1, 0, -1], curl: RELAXED }
 
-const stand = (s: Partial<Stance> = {}): Stance => ({
+export const stand = (s: Partial<Stance> = {}): Stance => ({
   turn: 0, lean: [0, 0, 0], hips: [0, 0, 0], head: [0, 0, 0], feet: [0, 0], right: DOWN, left: other(DOWN), ...s,
 })
 const onStage = (at: V3, elbow: V3, fingers: V3, palm: V3, curl = RELAXED): Hand => ({ at, elbow, fingers, palm, curl, stage: true })
 
 const wave = (t: number, up: number): Hand =>
   up < 0.5 ? DOWN : { at: [-2.1 + Math.sin(t * 6.2) * 0.2, 9.0, 0.85], elbow: [-0.6, -1, -0.1], fingers: [-0.1 + Math.sin(t * 6.2) * 0.34, 1, 0.08], palm: [0.12, 0, 1], curl: OPEN }
+
+/** Arms round both guests. His hands go up behind their backs, then over and down onto their shoulders, and leave the
+    same way: never through anybody. */
+const embrace = (t: number): Stance => {
+  const way = t < 0.25 ? 0 : t < 0.6 ? 1 : t < 0.95 ? 2 : t < 2.7 ? 3 : t < 2.95 ? 2 : 1
+  if (!way) return stand()
+  const right: V3[] = [[-1.7, 6.6, -1.7], [-3.3, 8.2, -1.5], [-3.4, 7.3, 0.12]]
+  const left: V3[] = [[1.7, 7, -1.7], [3.2, 9.2, -1.4], [3.3, 8.62, -0.1]]
+  return stand({
+    right: onStage(right[way - 1], [-0.5, -0.3, -1], [0.18, -0.55, 0.9], [1, 0.1, -0.1]),
+    left: onStage(left[way - 1], [0.3, -0.5, -1], [0.4, -0.3, 0.85], [0, -1, -0.2]),
+  })
+}
 
 /** Three poses for the group photo, one for each flash */
 const pick = <T,>(t: number, a: T, b: T, c: T) => (t < 2.7 ? a : t < 5 ? b : c)
@@ -87,11 +102,8 @@ export const ACTIVITIES: Activity[] = [
     id: "together", label: "Pose together", line: "Stands in with your guests, a new pose for every flash.", length: 8.4, still: 1.8, view: [0, 9.8],
     shots: [2.2, 4.5, 6.8], print: [0, 8, 9],
     robot: t => pick(t,
-      stand({
-        right: onStage([-3.4, 7.3, 0.12], [-0.5, -0.3, -1], [0.18, -0.55, 0.9], [1, 0.1, -0.1]),
-        left: onStage([3.3, 8.62, -0.1], [0.3, -0.5, -1], [0.4, -0.3, 0.85], [0, -1, -0.2]),
-      }),
-      stand({ lean: [0, 0, 0.05], hips: [0.12, -0.04, 0], head: [0, 0, 0.12], right: V_SIGN, left: other(V_SIGN) }),
+      embrace(t),
+      t < 3.25 ? embrace(t) : stand({ lean: [0, 0, 0.05], hips: [0.12, -0.04, 0], head: [0, 0, 0.12], right: V_SIGN, left: other(V_SIGN) }),
       stand({ hips: [0, -0.02, 0], head: [-0.1, 0, 0], right: CHEER, left: other(CHEER) }),
     ),
     woman: { x: -2.35, z: 0.35, stance: t => pick(t,
@@ -126,8 +138,8 @@ export const ACTIVITIES: Activity[] = [
     }) },
   },
   {
-    id: "photographer", label: "Take their photo", line: "Steps behind the camera and frames the shot.", length: 8, still: 2.6, view: [2.6, 10], holds: "camera",
-    shots: [3, 5.6], print: [4.4, 8.2, 6],
+    id: "photographer", label: "Take their photo", line: "Steps behind the camera and frames the shot.", length: 8, still: 2.6, view: [3, 10.8], holds: "camera",
+    shots: [3, 5.6], print: [5.4, 8.45, 5.9], behind: true,
     robot: (t, solo) => {
       const up = t > 0.9 && t < 6.9
       const grip = (y: number, z: number): Hand => ({ at: [-0.8, y, z], elbow: [-0.75, -1, -0.1], fingers: [0.25, 0.75, 0.75], palm: [1, 0.05, -0.2], curl: GRIP })
@@ -136,13 +148,13 @@ export const ACTIVITIES: Activity[] = [
         turn: solo ? -0.2 : 0.92, lean: [up ? 0.05 : 0, 0, 0], hips: [0, up ? -0.1 : 0, 0], head: [up ? 0.04 : 0.12, 0, up && t > 4.2 ? 0.09 : 0], right: h, left: other(h),
       })
     },
-    woman: { x: 3.65, z: 0.5, stance: t => stand({
-      turn: -0.42, head: [0, -0.12, 0.1], lean: [0, 0, 0.03], hips: [-0.08, 0, 0],
+    woman: { x: 4.45, z: 0.5, stance: t => stand({
+      turn: -0.7, head: [0, -0.24, 0.08], lean: [0, 0, 0.03], hips: [-0.08, 0, 0],
       right: t > 4.2 ? { ...V_SIGN, at: [-1.35, 8.55, 0.95] } : { ...DOWN, at: [-1.05, 6.35, 0.45], elbow: [-1, 0, -0.5], fingers: [0.5, -0.7, 0.4], palm: [0.6, 0, -0.7] },
       left: other({ ...DOWN, at: [-1.1, 5.4, 0.2] }),
     }) },
-    man: { x: 5.5, z: 0, stance: t => stand({
-      turn: -0.5, head: [0, -0.1, 0.05], right: DOWN, left: other(t > 4.2 ? { ...V_SIGN, at: [-1.6, 8.65, 0.95] } : { ...CLASP, at: [-0.35, 6.4, 1.05] }),
+    man: { x: 6.3, z: 0, stance: t => stand({
+      turn: -0.76, head: [0, -0.22, 0.04], right: DOWN, left: other(t > 4.2 ? { ...V_SIGN, at: [-1.6, 8.65, 0.95] } : { ...CLASP, at: [-0.35, 6.4, 1.05] }),
     }) },
   },
   {

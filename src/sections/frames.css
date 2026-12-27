@@ -1,0 +1,113 @@
+/* The quiet table after the show. Set in Frames.tsx: --w the print's width (everything on it is a share of that),
+   --gap between the columns, --sw the writing width of the slip. */
+.frames{display:grid;--r:1.25;grid-template:auto auto/calc(var(--w)*1.12) minmax(0,1fr);column-gap:var(--gap);align-content:center;justify-content:center;min-height:112svh;padding:max(var(--head),12svh) var(--m) 15svh;overflow-x:clip}
+.frames-head{grid-area:1/2;align-self:end}
+.frames-head .lede{margin-top:clamp(18px,2.6svh,28px);max-width:29em;text-wrap:balance}
+
+/* two prints, one on the other */
+.frames-print{grid-area:1/1/3/2;place-self:center;position:relative;z-index:2;width:var(--w);height:calc(var(--w)*var(--r))}
+.frames-card{position:absolute;inset:0;z-index:1}
+.frames-card[data-on]{z-index:2}
+.frames-pose{position:absolute;inset:0;rotate:5.5deg;translate:5% 1.5%;box-shadow:0 2px 5px rgba(74,10,28,.2),0 14px 34px rgba(74,10,28,.2);transition:rotate var(--mid) var(--ease),translate var(--mid) var(--ease)}
+.frames-card[data-on] .frames-pose{rotate:-3.5deg;translate:0 0;box-shadow:0 2px 5px rgba(74,10,28,.22),0 28px 60px rgba(74,10,28,.28)}
+/* you lean in to write on it */
+.frames:has(#frame-name:focus) .frames-card[data-on] .frames-pose{rotate:-1deg}
+
+.frames [data-finish=Ivory]{--f:#F8F0DD;--ink:var(--oxblood)}
+.frames [data-finish=Black]{--f:#17110F;--ink:#fff}
+.frames [data-finish=Silver]{--f:linear-gradient(118deg,#D3D6DA,#EEF0F2 24%,#B3B7BD 52%,#E4E6E9 74%,#BFC3C8);--ink:var(--oxblood)}
+.frames-mount{position:absolute;inset:0;background:var(--f)}
+/* a black mount would swallow a dark photograph, so it gets a thin ivory mat */
+.frames-mat{display:none;position:absolute;inset:calc(var(--w)*.0365) 3.65% calc(var(--w)*.199);background:#F8F0DD}
+[data-finish=Black]>.frames-mat{display:block}
+.frames-wipe{animation:frames-wipe .65s var(--cut) backwards}
+.frames-wipe[data-how=late]{animation-delay:.5s}
+.frames-wipe[data-how=now]{animation:none}
+@keyframes frames-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* wedding: the names below, centred. Corporate: the name across the top, from the left. */
+.frames-name{position:absolute;inset:auto 4.75% 0;height:calc(var(--w)*.21);display:flex;align-items:center;justify-content:center}
+.frames-name>span{flex:none;margin:.13em 0 0}
+.frames-art{position:absolute;inset:calc(var(--w)*.0475) 4.75% calc(var(--w)*.21);overflow:hidden}
+[data-card=corporate] .frames-name{inset:0 4.75% auto;justify-content:flex-start}
+[data-card=corporate] .frames-name>span{transform-origin:0 50%}
+[data-card=corporate] .frames-mat{inset:calc(var(--w)*.199) 3.65% calc(var(--w)*.0365)}
+[data-card=corporate] .frames-art{inset:calc(var(--w)*.21) 4.75% calc(var(--w)*.0475)}
+.frames-art img{width:100%;height:100%;object-fit:cover}
+.frames-art .concept{left:0;bottom:0;background:#fff}
+.frames-card:not([data-on]) .concept{visibility:hidden}
+
+/* the order slip: a length of white paper trimmed with pinking shears, one end tucked under the prints.
+   The writing starts in line with the heading; --tuck is the paper to the left of it. */
+.frames-slip{--tuck:calc(var(--gap) + var(--w)*.13);grid-area:2/2;position:relative;z-index:1;justify-self:start;margin:clamp(24px,4.4svh,44px) 0 0 calc(var(--tuck)*-1);width:calc(var(--tuck) + var(--sw) + var(--m) + 30px);rotate:1.3deg;filter:drop-shadow(0 1px 1px rgba(74,10,28,.22)) drop-shadow(0 5px 7px rgba(74,10,28,.12))}
+.frames-paper{--z:14px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:clamp(20px,3svh,30px) 24px;padding:clamp(22px,3.2svh,32px) calc(var(--m) + 30px) calc(clamp(24px,3.4svh,34px) + var(--z)) var(--tuck);background:#fff;
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x;
+  mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x}
+.frames-paper :is(legend,.frames-line label){display:block;font-size:calc(16px*var(--big));line-height:1.4;font-weight:600}
+.frames-paper fieldset{min-width:0}
+/* the name is written straight on the paper, on one ruled line */
+.frames-line{grid-column:1/-1;min-width:0}
+.frames-line input{display:block;width:100%;height:calc(66px*var(--big));padding:6px 0 0;border:0;border-radius:0;background:linear-gradient(var(--oxblood) 0 0) 0 100%/100% 3px no-repeat;color:var(--oxblood);font-family:var(--poster);font-weight:900;font-kerning:none;text-transform:uppercase;appearance:none;-webkit-appearance:none}
+.frames-line input::placeholder{color:var(--oxblood);opacity:.62}
+.frames-line input:focus{outline:none;background-image:linear-gradient(var(--cobalt) 0 0);background-size:100% 7px}
+
+.frames-opts{display:flex}
+.frames-opts label{position:relative;display:block;cursor:pointer}
+.frames-opts input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.frames-opts label:has(:focus-visible){outline:3px solid var(--cobalt);outline-offset:3px}
+/* the chosen word sits on a tab of cut paper, pulled across behind it */
+.frames-opts span{position:relative;isolation:isolate;display:block;width:max-content;padding:5px 10px;color:var(--oxblood);font-weight:700;font-size:17px;line-height:1.3;transition:color var(--fast)}
+.frames-opts span::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--oxblood);clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path var(--mid) var(--cut)}
+.frames-opts :checked~span{color:#fff}
+.frames-opts :checked~span::before{clip-path:polygon(0 6%,100% 0,97% 100%,2% 94%)}
+.frames-finish .frames-opts{gap:calc(14px*var(--big));margin-top:8px}
+.frames-finish span{font-size:calc(17px*var(--big))}
+/* a corner sawn off each frame, with the picture still in it */
+.frames-corner{display:block;position:relative;width:calc(98px*var(--big));height:calc(80px*var(--big));margin-bottom:6px;background:var(--f);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);transition:translate var(--mid) var(--ease),rotate var(--mid) var(--ease)}
+.frames-corner img{position:absolute;inset:15px 0 0 15px;width:calc(100% - 15px);height:calc(100% - 15px);object-fit:cover}
+.frames-corner[data-finish=Black] img{box-shadow:0 0 0 2px #F8F0DD}
+.frames-opts :checked~.frames-corner{translate:0 -4px;rotate:-4deg}
+/* two words between the top of the samples and the line their names stand on */
+.frames-kind{display:flex;flex-direction:column}
+.frames-kind .frames-opts{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;margin:8px 0 0 -10px}
+.frames-kind span{font-family:var(--poster);font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:calc(31px*var(--big));line-height:1;padding:10px 12px 9px 10px}
+@media (hover:hover){
+  .frames-opts label:hover .frames-corner{translate:0 -4px}
+  .frames-opts label:hover input:not(:checked)~span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+}
+/* not enough width for two columns: finish, then occasion on one line */
+[data-narrow] .frames-paper{grid-template-columns:minmax(0,1fr)}
+[data-narrow] .frames-kind .frames-opts{flex-direction:row;justify-content:flex-start;gap:6px}
+[data-narrow] .frames-kind span{font-size:clamp(18px,6.1vw,24px)}
+
+/* upright tablets: words above, print and slip side by side */
+@media (orientation:portrait) and (min-width:820px){
+  .frames{grid-template-columns:calc(var(--w)*1.12) minmax(0,1fr);min-height:0;row-gap:56px}
+  .frames-head{grid-area:1/1/2/3}
+  .frames-print{grid-area:2/1}
+  .frames-slip{margin-top:0;align-self:center;width:calc(var(--tuck) + var(--sw) + var(--m) + 60px)}
+}
+/* phones: a smaller, squarer print that waits under the header while the slip slides beneath it */
+@media (max-width:819px){
+  .frames{--r:1.04;--let:min(306px,100svh - var(--head) - var(--w)*1.04 - 24px);display:block;min-height:0;padding-top:max(var(--head),13svh);padding-bottom:14svh}
+  .frames-print{position:sticky;top:calc(var(--head) + 4px);margin:36px auto var(--let)} /* the margin lets go of it once the whole slip has been seen */
+  .frames-slip{margin:calc(var(--let)*-1 - 8px) auto 0;width:calc(var(--sw) + 36px);rotate:.7deg}
+  .frames-paper{gap:14px;padding:30px 18px calc(16px + var(--z))}
+  .frames-slip{--big:1}
+  .frames-line input{height:50px}
+  .frames-line input,.frames-opts input{scroll-margin:calc(var(--head) + var(--w)*var(--r) + 40px) 0 24px}
+  .frames-finish .frames-opts{gap:10px;justify-content:space-between;margin-top:6px}
+  .frames-corner{width:80px;height:46px;margin-bottom:4px}
+  .frames-corner img{inset:11px 0 0 11px;width:calc(100% - 11px);height:calc(100% - 11px)}
+  .frames-kind{display:block}
+  .frames-kind legend{float:left;margin:9px 10px 0 0}
+  .frames-kind .frames-opts{margin:0;gap:2px}
+  .frames-kind span{padding-inline:8px}
+  /* the name stays next to the field in both designs */
+  [data-card=corporate] .frames-name{inset:auto 4.75% 0}
+  [data-card=corporate] .frames-mat{inset:calc(var(--w)*.0365) 3.65% calc(var(--w)*.199)}
+  [data-card=corporate] .frames-art{inset:calc(var(--w)*.0475) 4.75% calc(var(--w)*.21)}
+}
+@media (max-width:349px){[data-narrow] .frames-kind span{font-size:18px;padding-inline:6px}.frames-kind legend{margin:7px 6px 0 0}}
+/* the print only waits where it and the whole slip fit the window together: anywhere shorter it would cover the field */
+@media (max-width:819px) and (max-height:700px){.frames-print{position:relative;top:0;margin-bottom:0}.frames-slip{margin-top:-8px}.frames-corner{height:38px}}

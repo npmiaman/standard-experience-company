@@ -1,5 +1,3 @@
-import type { ImageName } from "./images"
-
 /* ------------------------------------------------------------------
    FORM_ENDPOINT    Our own function in api/enquiry.ts. Its email settings are
                     environment variables: see .env.example.
@@ -9,40 +7,34 @@ import type { ImageName } from "./images"
 export const BRAND = "Standard Experience Company"
 /** The robot's name */
 export const ROBOT = "Naman"
+/** What is for hire, on the first screen. The same words are in index.html, for the picture shown before the script runs. */
+export const HERO_SAY = `Hire ${ROBOT}, a real humanoid robot, as your photo booth and guest greeter. He welcomes and poses with guests at weddings, corporate events, brand activations and launches.`
 export const FORM_ENDPOINT = "/api/enquiry"
 export const WHATSAPP_NUMBER = "917208396725"
 
 export const NAV = [
-  { id: "experience", label: "The Experience" },
-  { id: "photo-booth", label: "Photo Booth" },
-  { id: "greeting", label: "Guest Greeting" },
+  { id: "experience", label: `Meet ${ROBOT}` },
+  { id: "photo-booth", label: "Photo booth" },
+  { id: "greeting", label: "Guest greeting" },
+  { id: "moves", label: `${ROBOT}'s moves` },
   { id: "occasions", label: "Occasions" },
-  { id: "how", label: "How It Works" },
-]
-
-/** The five beats of the pinned photo booth scene. `pos` and `phonePos` are the photo's focal point on wide and narrow screens. The last one shows the photos on a phone. */
-export const BOOTH: { text: string; image: ImageName; alt: string; pos: string; phonePos: string }[] = [
-  { text: "A real humanoid robot becomes the centrepiece of your photo booth", image: "couple", alt: "A couple in formal Indian wear laugh with a waving humanoid robot between them", pos: "60% 50%", phonePos: "77% 50%" },
-  { text: `Guests can pose alongside ${ROBOT}`, image: "friends", alt: "Three friends in black tie fold their arms to match the robot's pose", pos: "10% 50%", phonePos: "73% 50%" },
-  { text: `${ROBOT} performs programmed gestures and poses`, image: "highfive", alt: "A guest in a silver gown high-fives the robot", pos: "70% 50%", phonePos: "92% 50%" },
-  { text: "Professional photography captures the interaction", image: "hero", alt: "Wedding guests laugh around the robot under chandeliers", pos: "0% 50%", phonePos: "58% 50%" },
-  { text: "Guests receive their photographs digitally", image: "couple", alt: "", pos: "60% 50%", phonePos: "77% 50%" },
+  { id: "how", label: "How it works" },
 ]
 
 export const GREETING = [
   "Welcomes guests as they arrive",
-  "Delivers personalised welcome messages",
+  "Gives personalised welcome messages",
   "Interacts with guests",
-  "Helps direct attendees around the venue where configured",
-  "Encourages guests to visit the photo booth",
+  "Helps guests find their way around, if set up for your venue",
+  "Sends guests towards the photo booth",
 ]
 
-/** `type` is the event type the form selects when someone clicks the panel. */
-export const OCCASIONS: { title: string; text: string; type: string; image: ImageName; alt: string; pos: string }[] = [
-  { title: "Weddings", text: "Give guests something unexpected to talk about and remember.", type: "Wedding", image: "wedding", alt: "Wedding guests laughing beside the robot", pos: "35% 30%" },
-  { title: "Corporate Events", text: "Make your next annual celebration, conference or company event more engaging.", type: "Corporate event", image: "corporate", alt: "Colleagues in black tie posing with the robot, arms folded", pos: "20% 30%" },
-  { title: "Brand Activations", text: "Create a unique attraction that draws people towards your brand.", type: "Brand activation", image: "brand", alt: "The robot raising its hand for a high five", pos: "30% 0%" },
-  { title: "Product Launches & Exhibitions", text: "Make your presence stand out and give visitors an interactive experience.", type: "Product launch or exhibition", image: "launch", alt: "The robot gesturing visitors in at an entrance", pos: "52% 30%" },
+/** `type` is the event type the form selects when someone clicks the panel. It must stay one of EVENT_TYPES. */
+export const OCCASIONS = [
+  { title: "Weddings", text: `Your relatives have seen a photo booth. Introduce them to ${ROBOT}.`, cta: "Enquire about a wedding", more: "", type: "Wedding", alt: `Two wedding guests in silk laugh on either side of ${ROBOT}, a humanoid robot` },
+  { title: "Corporate events", text: "For annual celebrations, conferences and company events. Colleagues can pose with someone new.", cta: "Enquire about a corporate event", more: "", type: "Corporate event", alt: `Colleagues in black tie posing with ${ROBOT}, arms folded` },
+  { title: "Brand activations", text: "Give people a reason to walk over to your brand. A humanoid robot is a good one.", cta: "Enquire about an activation", more: "", type: "Brand activation", alt: `${ROBOT} holding one hand up for a high-five` },
+  { title: "Product launches and exhibitions", text: "Visitors come to look. Give them someone to interact with.", cta: "Enquire about a launch", more: " or exhibition", type: "Product launch or exhibition", alt: `${ROBOT} with his arms folded, ready for his picture` },
 ]
 
 export const EVENT_TYPES = [...OCCASIONS.map((o) => o.type), "Private event", "Something else"]
@@ -50,5 +42,7 @@ export const EVENT_TYPES = [...OCCASIONS.map((o) => o.type), "Private event", "S
 export const STEPS = [
   "Tell us about your event.",
   "We customise the experience and set everything up at your venue.",
-  `Your guests meet ${ROBOT}, take photographs and enjoy the experience.`,
+  `Guests meet\u00a0${ROBOT}, take photographs and enjoy the party.`,
 ]
+
+export const DISCLOSURE = `The images and 3D scenes on this site are concept visuals made to show the experience. They are not photographs of past events, and ${ROBOT} may look different at your event.`

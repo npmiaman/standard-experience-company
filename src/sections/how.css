@@ -1,0 +1,70 @@
+/* The strip and its roll: --s is the paper's colour. Sizes --bot, --wide, --right, --grip and --step come from How.tsx. */
+.how{--s:var(--emerald);--shade:0,38,24;--tube:clamp(56px,5.4vw,100px);--dark:color-mix(in oklab,var(--s) 58%,#00140c);overflow-x:clip}
+.how-title{position:relative;z-index:5;padding:var(--top) var(--m) 0}
+.how-stage{position:relative}
+
+/* the roll: a body with the paper's seam turning on it, and the wound end facing us */
+.how-tube{position:absolute;z-index:3}
+.how-tube>div{position:absolute;inset:0;overflow:hidden;box-shadow:0 16px 34px rgba(74,10,28,.28)}
+.how-tube::after{content:"";position:absolute;background:radial-gradient(closest-side,var(--oxblood) 0 34%,var(--powder) 35% 44%,transparent 45%),color-mix(in oklab,var(--s) 80%,#fff)}
+.how-turn{position:absolute;opacity:.6}
+
+/* cut off only where it meets the roll, so its shadow is free to fall */
+.how-strip{position:absolute}
+.how-paper{position:relative;background:var(--s);color:#fff;box-shadow:0 16px 34px rgba(74,10,28,.28)}
+.how-paper span{display:block;font-family:var(--poster);font-weight:900;font-stretch:100%;line-height:.675;color:var(--powder)}
+.how-paper p{font-weight:700;line-height:1.2;letter-spacing:-.005em;text-wrap:pretty}
+
+.how-walk{position:absolute;z-index:2;right:var(--right);bottom:0;width:var(--wide);height:var(--bot);pointer-events:none}
+.how-lean{height:100%;transform-origin:50% 100%}
+.how-bot{position:relative;width:100%;scale:-1 1}
+.how-walk::before{content:"";position:absolute;left:20%;right:-4%;bottom:-2.2%;height:5%;background:radial-gradient(50% 50%,rgba(74,10,28,.55),rgba(74,10,28,.16) 55%,transparent)}
+.how .concept{z-index:5}
+
+/* across: the roll stands on its end, the strip is as tall as his hand and comes in from the edge of the window */
+.how-across .how-room{padding-bottom:max(112px,15svh)}
+.how-across .how-stage{height:var(--grip);margin-top:clamp(30px,5svh,56px)}
+.how-across .how-tube{z-index:3;right:var(--end);top:-8px;bottom:-9px;width:var(--tube);transform-origin:50% 100%}
+.how-across .how-tube>div{border-radius:0 0 50% 50%/0 0 11px 11px;background:linear-gradient(90deg,
+  color-mix(in oklab,var(--s) 82%,#00140c) 0,color-mix(in oklab,var(--s) 80%,#fff) 30%,var(--s) 50%,color-mix(in oklab,var(--s) 86%,#00140c) 74%,var(--dark) 100%)}
+.how-across .how-tube::after{left:0;right:0;top:-11px;height:22px;border-radius:50%}
+.how-across .how-turn{top:0;bottom:0;right:0;width:400%;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--tube)*1.3),var(--dark) calc(var(--tube)*1.3) calc(var(--tube)*1.3 + 2px))}
+.how-across .how-strip{z-index:2;inset:0 calc(var(--end) + var(--tube)*.5) 0 0}
+.how-across .how-paper{height:100%;display:grid;grid-template-columns:30% 1fr 1fr;background:none}
+.how-across .how-paper li{position:relative;padding:calc(var(--grip)*.1) clamp(12px,1.4vw,28px) 0 clamp(20px,2.2vw,44px)}
+.how-across .how-paper li:nth-child(1){padding-left:var(--m)}
+.how-across .how-paper li:nth-child(3){padding-right:calc(var(--tube)*.5 + 6px)}
+.how-across .how-paper li>*{position:relative}
+/* Three faces of folded paper. --a and --b are how far the top edge stands above the flat at each side, --c and --d
+   how far the bottom edge drops below it: the first fold comes towards us, the second goes away, into the roll. */
+.how-across .how-paper li::before{content:"";position:absolute;inset:-32px -.5px -12px 0;background:var(--face),var(--s);
+  clip-path:polygon(0 calc(32px - var(--a)),100% calc(32px - var(--b)),100% calc(100% - 12px + var(--d)),0 calc(100% - 12px + var(--c)))}
+.how-across .how-paper li:nth-child(1){--a:0px;--b:14px;--c:0px;--d:11px;--face:linear-gradient(90deg,transparent 80%,rgba(255,255,255,.1))}
+.how-across .how-paper li:nth-child(2){--a:14px;--b:0px;--c:11px;--d:0px;--face:linear-gradient(90deg,rgba(var(--shade),.42),rgba(var(--shade),.2) 34%,rgba(var(--shade),.3))}
+.how-across .how-paper li:nth-child(3){--a:0px;--b:5px;--c:0px;--d:5px;--face:linear-gradient(90deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 24%,transparent 72%,rgba(var(--shade),.6))}
+.how-across .how-paper span{font-size:calc(var(--grip)*.5)}
+.how-across .how-paper p{margin-top:calc(var(--grip)*.085);font-size:var(--step)}
+.how-across .how-walk{z-index:4}
+.how-across .how-hand{z-index:3}
+.how-across .how-hand::before{content:none}
+.how-across .how-hand i{display:block;height:100%;filter:drop-shadow(-4px 9px 6px rgba(0,30,18,.7))}
+.how-across .how-hand .how-bot{clip-path:polygon(85% 26%,100% 26%,100% 38%,85% 38%)}
+.how-across .concept{bottom:-42px}
+
+/* down: the roll hangs level, the strip runs to the floor beside him */
+.how-down{--tube:clamp(56px,9vw,96px)}
+.how-down .how-room{padding-bottom:max(84px,14svh)}
+.how-down .how-stage{margin-top:14px;min-height:var(--bot)}
+.how-down .how-tube{left:0;width:calc(62% + 9px);top:0;height:var(--tube);transform-origin:50% 0}
+.how-down .how-tube>div{background:linear-gradient(180deg,
+  color-mix(in oklab,var(--s) 88%,#00140c) 0,color-mix(in oklab,var(--s) 80%,#fff) 30%,var(--s) 50%,color-mix(in oklab,var(--s) 84%,#00140c) 76%,var(--dark) 100%)}
+.how-down .how-tube::after{top:0;bottom:0;right:-8px;width:16px;border-radius:50%}
+.how-down .how-turn{left:0;right:0;bottom:0;height:400%;background:repeating-linear-gradient(180deg,transparent 0 calc(var(--tube)*1.3),var(--dark) calc(var(--tube)*1.3) calc(var(--tube)*1.3 + 2px))}
+.how-down .how-strip{position:relative;width:62%;padding-top:calc(var(--tube)*.5);clip-path:inset(calc(var(--tube)*.5) -80px -80px 0)}
+.how-down .how-paper{padding:calc(var(--tube)*.5 + 2px) 0 0;background:linear-gradient(180deg,rgba(var(--shade),.36),transparent 72px),var(--s);min-height:calc(var(--bot) - var(--tube)*.5);display:grid;grid-template-rows:auto auto 1fr}
+.how-down .how-paper li{display:flex;flex-direction:column;gap:12px;padding:clamp(16px,3.6vw,40px) 20% clamp(18px,3.8vw,44px) var(--m)}
+.how-down .how-paper li+li{background:linear-gradient(180deg,rgba(var(--shade),.12),transparent 22px)}
+.how-down .how-paper span{font-size:clamp(46px,11vw,100px)}
+.how-down .how-paper p{font-size:clamp(17px,4.7vw,34px)}
+.how-down .concept{bottom:-34px}
+@media (max-width:359px){.how-down .how-strip{width:72%}.how-down .how-paper li{padding-right:27%}.how-down .how-tube{width:calc(72% + 9px)}}
